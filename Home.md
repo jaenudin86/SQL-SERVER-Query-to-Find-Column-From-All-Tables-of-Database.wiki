@@ -20,7 +20,7 @@ SELECT
 s.name
 ,o.name 
 ,c.name
-,'ALTER TABLE ' + s.name + '.' + o.name + ' SET ' + c.name + ' = ''123'''
+,'UPDATE ' + s.name + '.' + o.name + ' SET ' + c.name + ' = ''HGS'''
 FROM sys.columns c
 JOIN sys.types t
     ON c.user_type_id = t.user_type_id

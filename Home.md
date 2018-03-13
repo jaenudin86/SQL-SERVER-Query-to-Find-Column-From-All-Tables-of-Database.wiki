@@ -8,7 +8,7 @@ INNER JOIN sys.columns c ON t.OBJECT_ID = c.OBJECT_ID
 WHERE c.name LIKE '%rec_comcode%'
 ORDER BY schema_name, table_name;`
 
-### UPDATE ALL TABLE BERDASARKAN TABLE
+### UPDATE ALL TABLE BERDASARKAN FIELD
 `IF OBJECT_ID('tempdb..#BaseData') IS NOT NULL DROP TABLE #BaseData
 GO
 CREATE TABLE #BaseData (Schema_Name sysname, Table_Name sysname, Field_Name sysname, SQLScript varchar(max));

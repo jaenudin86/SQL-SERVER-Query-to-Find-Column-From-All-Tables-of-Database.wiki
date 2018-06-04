@@ -13,14 +13,14 @@ ORDER BY schema_name, table_name;`
 GO
 CREATE TABLE #BaseData (Schema_Name sysname, Table_Name sysname, Field_Name sysname, SQLScript varchar(max));
 
-DECLARE @FieldName varchar(20); SET @FieldName = 'rec_comcode';
+DECLARE @FieldName varchar(20); SET @FieldName = 'COLUMN_NAME';
 
 INSERT INTO #BaseData (Schema_Name, Table_Name, Field_Name, SQLScript)
 SELECT
 s.name
 ,o.name 
 ,c.name
-,'UPDATE ' + s.name + '.' + o.name + ' SET ' + c.name + ' = ''HGS'''
+,'ALTER TABLE ' + s.name + '.' + o.name + ' SET ' + c.name + ' = ''123'''
 FROM sys.columns c
 JOIN sys.types t
     ON c.user_type_id = t.user_type_id
